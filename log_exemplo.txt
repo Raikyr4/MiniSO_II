@@ -1,0 +1,41 @@
+
+================================================================================
+  SMART HOME OS - Sistema iniciado em 2025-01-07 10:30:15
+================================================================================
+[2025-01-07 10:30:15] [SYSTEM  ] Memória compartilhada inicializada
+[2025-01-07 10:30:15] [SYSTEM  ] Fila de mensagens inicializada
+[2025-01-07 10:30:15] [SYSTEM  ] Sistema de IPC inicializado com sucesso
+[2025-01-07 10:30:15] [SYSTEM  ] Tarefa criada: Security Monitor (prioridade: 3, periódica: sim)
+[2025-01-07 10:30:15] [SYSTEM  ] Tarefa criada: Climate Control (prioridade: 1, periódica: sim)
+[2025-01-07 10:30:15] [SYSTEM  ] Tarefa criada: Energy Manager (prioridade: 2, periódica: sim)
+[2025-01-07 10:30:15] [SYSTEM  ] Tarefa criada: Light Automation (prioridade: 1, periódica: não)
+[2025-01-07 10:30:15] [SYSTEM  ] Tarefa criada: Logger Task (prioridade: 2, periódica: não)
+[2025-01-07 10:30:15] [SYSTEM  ] Tarefa criada: Task Scheduler (prioridade: 2, periódica: sim)
+[2025-01-07 10:30:15] [SYSTEM  ] Smart Home OS iniciado
+[2025-01-07 10:30:18] [INFO    ] HVAC ativado - Temperatura: 24.5°C, Alvo: 22.0°C
+[2025-01-07 10:30:22] [INFO    ] Luzes noturnas automáticas ativadas
+[2025-01-07 10:30:30] [SECURITY] Movimento detectado enquanto sistema armado
+[2025-01-07 10:30:32] [WARNING ] Consumo de energia acima do limite: 3200W
+[2025-01-07 10:30:45] [INFO    ] HVAC desativado - Temperatura estabilizada
+[2025-01-07 10:30:50] [SYSTEM  ] Escalonador: 6 tarefas (Running: 2, Blocked: 4, Idle: 0)
+[2025-01-07 10:31:10] [SECURITY] Porta frontal aberta
+[2025-01-07 10:31:10] [SECURITY] ALARME DISPARADO: Porta frontal aberta
+[2025-01-07 10:31:15] [WARNING ] Nível de bateria baixo: 18%
+[2025-01-07 10:31:30] [INFO    ] HVAC ativado - Temperatura: 23.8°C, Alvo: 22.0°C
+[2025-01-07 10:31:45] [INFO    ] Processando comando de luz: LIGHT:0:1
+[2025-01-07 10:32:00] [SECURITY] Alarme desativado automaticamente após timeout
+[2025-01-07 10:32:20] [SYSTEM  ] Escalonador: 6 tarefas (Running: 3, Blocked: 3, Idle: 0)
+[2025-01-07 10:32:35] [INFO    ] HVAC desativado - Temperatura estabilizada
+[2025-01-07 10:32:50] [SYSTEM  ] Escalonador: 6 tarefas (Running: 2, Blocked: 4, Idle: 0)
+[2025-01-07 10:33:10] [WARNING ] Consumo de energia acima do limite: 3150W
+[2025-01-07 10:33:25] [INFO    ] Processando comando de luz: LIGHT:ALL:0
+[2025-01-07 10:33:40] [INFO    ] HVAC ativado - Temperatura: 20.5°C, Alvo: 22.0°C
+[2025-01-07 10:34:00] [SYSTEM  ] Escalonador: 6 tarefas (Running: 3, Blocked: 3, Idle: 0)
+[2025-01-07 10:34:15] [INFO    ] HVAC desativado - Temperatura estabilizada
+[2025-01-07 10:34:30] [SECURITY] Movimento detectado enquanto sistema armado
+[2025-01-07 10:34:45] [WARNING ] Nível de bateria baixo: 15%
+[2025-01-07 10:35:00] [SYSTEM  ] Escalonador: 6 tarefas (Running: 2, Blocked: 4, Idle: 0)
+
+================================================================================
+  Sistema encerrado em 2025-01-07 10:35:30
+================================================================================

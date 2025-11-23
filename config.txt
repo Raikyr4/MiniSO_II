@@ -1,0 +1,45 @@
+# ========================================================================
+#                  SMART HOME OS - Arquivo de Configuração
+# ========================================================================
+#
+# Este arquivo contém as configurações do sistema de automação residencial.
+# Modifique os valores abaixo conforme necessário.
+#
+# Formato: PARAMETRO=VALOR
+# Linhas começando com '#' são comentários e serão ignoradas.
+#
+# ========================================================================
+
+# Intervalo de verificação de sensores de segurança (milissegundos)
+# Valores menores = verificação mais frequente, mas maior consumo de CPU
+# Recomendado: 1000-5000ms
+SENSOR_CHECK_INTERVAL=2000
+
+# Intervalo de verificação de segurança (milissegundos)
+# Controla com que frequência o sistema verifica por ameaças
+# Recomendado: 1000-3000ms
+SECURITY_CHECK_INTERVAL=1500
+
+# Timeout para apagar luzes automaticamente (segundos)
+# Tempo após detectar ausência de movimento para apagar luzes
+# 0 = desabilitar automação
+AUTO_LIGHT_TIMEOUT=300
+
+# Tempo de duração do alarme antes de desligar automaticamente (segundos)
+# Previne que o alarme fique ativo indefinidamente
+# Recomendado: 60-300 segundos
+ALARM_TIMEOUT=120
+
+# Temperatura alvo para o sistema de climatização (graus Celsius)
+# O HVAC tentará manter a temperatura próxima a este valor
+# Recomendado: 20-24°C
+TARGET_TEMPERATURE=22.0
+
+# Uso máximo de energia permitido (Watts)
+# O sistema emitirá alertas se o consumo ultrapassar este valor
+# 0 = sem limite
+MAX_ENERGY_USAGE=3000
+
+# ========================================================================
+# Fim do arquivo de configuração
+# ========================================================================

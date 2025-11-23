@@ -1,0 +1,6 @@
+# Usuários do Smart Home OS
+# Formato: usuario:senha:perfil
+# Perfis: viewer, operator, admin
+admin:admin123:admin
+operador:smart123:operator
+convidado:guest:viewer

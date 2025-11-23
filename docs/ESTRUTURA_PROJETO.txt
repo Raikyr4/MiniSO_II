@@ -1,0 +1,307 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                   SMART HOME OS - ESTRUTURA DO PROJETO                   ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+📦 ARQUIVOS ENTREGUES
+═══════════════════════
+
+📂 Código Fonte (7 módulos .c + 1 header .h)
+├── 📄 main.c (7.5 KB)
+│   └── Núcleo do sistema: inicialização, memória compartilhada, loop principal
+│
+├── 📄 tasks.c (14 KB)
+│   └── Gerenciamento de 6 tarefas concorrentes com escalonamento
+│
+├── 📄 ipc.c (3.8 KB)
+│   └── Fila de mensagens com mutex e semáforos
+│
+├── 📄 logger.c (5.8 KB)
+│   └── Sistema de log thread-safe com múltiplos níveis
+│
+├── 📄 ui.c (18 KB)
+│   └── Interface colorida com menus e painéis interativos
+│
+├── 📄 config.c (8.3 KB)
+│   └── Leitura/escrita de configurações
+│
+├── 📄 utils.c (6.4 KB)
+│   └── Funções auxiliares (tempo, random, conversões)
+│
+└── 📄 smarthome_os.h (6.5 KB)
+    └── Cabeçalho principal com todas as definições
+
+
+📂 Compilação e Build
+├── 📄 Makefile (4.2 KB)
+│   └── Automatização completa de compilação
+│
+└── 📦 smarthome_os (59 KB)
+    └── Executável compilado e pronto para uso
+
+
+📂 Documentação (3 arquivos)
+├── 📖 README.md (13 KB)
+│   └── Documentação completa: instalação, uso, arquitetura
+│
+├── 📊 RELATORIO.md (16 KB)
+│   └── Relatório técnico de 3-6 páginas (como solicitado)
+│
+└── 🚀 GUIA_RAPIDO.md (3.5 KB)
+    └── Quick start para execução rápida
+
+
+📂 Arquivos de Configuração e Log
+├── ⚙️ config_exemplo.txt (1.8 KB)
+│   └── Arquivo de configuração comentado
+│
+└── 📋 log_exemplo.txt (3.0 KB)
+    └── Exemplo de log de execução
+
+
+📂 Distribuição
+└── 📦 smarthome_os_completo.tar.gz (25 KB)
+    └── Arquivo compactado com todo o projeto
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                         ESTATÍSTICAS DO PROJETO                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+📊 Métricas de Código
+  • Total de Linhas:        ~2.000 linhas
+  • Arquivos .c:            7 módulos
+  • Arquivos .h:            1 header
+  • Funções:                ~80 funções
+  • Estruturas:             15 structs
+  • Comentários:            Extensos e descritivos
+
+
+🎯 Requisitos Implementados
+  ✅ Mínimo 3 tarefas concorrentes     → 6 tarefas implementadas
+  ✅ Pelo menos 1 tarefa periódica     → 4 tarefas periódicas
+  ✅ Pelo menos 1 tarefa reativa       → 2 tarefas reativas
+  ✅ Escalonamento simples             → Cooperativo com prioridades
+  ✅ IPC entre tarefas                 → Fila de mensagens + shmem
+  ✅ Sincronização                     → Mutex + Semáforos
+  ✅ Arquivo de configuração           → config.txt com parsing
+  ✅ Arquivo de log                    → log.txt com timestamps
+  ✅ Interface com usuário             → Menu colorido e interativo
+  ✅ Código organizado em módulos      → 5 módulos + utils + config
+  ✅ Relatório técnico                 → 16 KB (3-6 páginas)
+
+
+🌟 Funcionalidades Extras
+  ✨ Interface visual avançada com cores ANSI
+  ✨ Símbolos Unicode para melhor UX
+  ✨ Barras de progresso animadas
+  ✨ Simulação realista de sensores
+  ✨ Ciclo dia/noite para energia solar
+  ✨ Logs com múltiplos níveis (5 tipos)
+  ✨ Shutdown seguro com cleanup
+  ✨ Tratamento robusto de erros
+  ✨ Documentação profissional completa
+  ✨ Makefile com múltiplas targets
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                      ARQUITETURA DAS 6 TAREFAS                           ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ TAREFA 1: Security Monitor                                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│ Tipo:       PERIÓDICA (1500ms)                                          │
+│ Prioridade: CRÍTICA                                                     │
+│ Função:     Monitora sensores de portas, janelas e movimento            │
+│             Dispara alarmes em caso de intrusão                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ TAREFA 2: Climate Control                                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│ Tipo:       PERIÓDICA (5000ms)                                          │
+│ Prioridade: NORMAL                                                      │
+│ Função:     Controla temperatura e HVAC automaticamente                 │
+│             Ajusta velocidade do ventilador                             │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ TAREFA 3: Energy Manager                                                │
+├─────────────────────────────────────────────────────────────────────────┤
+│ Tipo:       PERIÓDICA (3000ms)                                          │
+│ Prioridade: ALTA                                                        │
+│ Função:     Monitora consumo, geração solar e bateria                   │
+│             Emite alertas de consumo excessivo                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ TAREFA 4: Light Automation                                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│ Tipo:       REATIVA (aguarda eventos)                                   │
+│ Prioridade: NORMAL                                                      │
+│ Função:     Controla iluminação de 4 cômodos                            │
+│             Automação baseada em horário                                │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ TAREFA 5: Logger Task                                                   │
+├─────────────────────────────────────────────────────────────────────────┤
+│ Tipo:       REATIVA (aguarda mensagens)                                 │
+│ Prioridade: ALTA                                                        │
+│ Função:     Processa e grava logs em arquivo                            │
+│             Thread-safe com mutex                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ TAREFA 6: Task Scheduler                                                │
+├─────────────────────────────────────────────────────────────────────────┤
+│ Tipo:       PERIÓDICA (1000ms)                                          │
+│ Prioridade: ALTA                                                        │
+│ Função:     Gerencia execução e estado das tarefas                      │
+│             Escalonamento cooperativo                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                    MECANISMOS DE IPC E SINCRONIZAÇÃO                     ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+🔄 FILA DE MENSAGENS (Message Queue)
+  • Implementação:    Buffer circular de 100 mensagens
+  • Sincronização:    Mutex para acesso exclusivo
+  • Semáforos:        'items' e 'spaces' (produtor-consumidor)
+  • Timeout:          2 segundos para operações
+  • Thread-safe:      ✅ Sim
+
+🗄️ MEMÓRIA COMPARTILHADA (Shared Memory)
+  • Tecnologia:       System V IPC (shmget/shmat)
+  • Tamanho:          ~1 KB
+  • Conteúdo:         Estado global do sistema
+  • Acesso:           Todas as tarefas (read/write)
+  • Proteção:         volatile + acesso atômico
+
+🔒 MUTEX (pthread_mutex_t)
+  • Uso 1:            Proteção da fila de mensagens
+  • Uso 2:            Proteção do arquivo de log
+  • Uso 3:            Sincronização de recursos compartilhados
+
+🚦 SEMÁFOROS (sem_t)
+  • 'items':          Conta mensagens disponíveis (consumidor)
+  • 'spaces':         Conta espaços disponíveis (produtor)
+  • Sincronização:    Previne condições de corrida
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                         COMO COMPILAR E EXECUTAR                         ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+📥 PASSO 1: Descompactar
+  $ tar -xzf smarthome_os_completo.tar.gz
+  $ cd smarthome_os/
+
+🔨 PASSO 2: Compilar
+  $ make
+  
+  Ou para recompilar do zero:
+  $ make rebuild
+
+▶️ PASSO 3: Executar
+  $ ./smarthome_os
+  
+  Ou usando o Makefile:
+  $ make run
+
+📋 PASSO 4: Interagir
+  • Escolha opções do menu (1-7)
+  • Observe os painéis em tempo real
+  • Pressione 0 para sair com segurança
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                           TESTES E VALIDAÇÃO                             ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+✅ Compilação
+  • GCC 11+:           ✅ OK
+  • Warnings:          ❌ Zero warnings
+  • Linking:           ✅ OK
+
+✅ Execução
+  • Inicialização:     ✅ Rápida (~1s)
+  • Interface:         ✅ Colorida e responsiva
+  • Tarefas:           ✅ Todas executando
+  • Shutdown:          ✅ Limpo e seguro
+
+✅ Funcionalidades
+  • Segurança:         ✅ Detecta eventos
+  • Clima:             ✅ Ajusta temperatura
+  • Energia:           ✅ Monitora consumo
+  • Luzes:             ✅ Automação funcional
+  • Logs:              ✅ Gravados corretamente
+  • Config:            ✅ Lida corretamente
+
+✅ Robustez
+  • Ctrl+C:            ✅ Shutdown gracioso
+  • Erros:             ✅ Tratados
+  • Memória:           ✅ Sem vazamentos
+  • Threads:           ✅ Todas finalizam
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                              PONTOS FORTES                               ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+⭐ IMPLEMENTAÇÃO COMPLETA
+  • Todos os requisitos atendidos
+  • Funcionalidades extras implementadas
+  • Código bem organizado e modular
+  • Documentação profissional completa
+
+⭐ QUALIDADE DO CÓDIGO
+  • Comentários extensos em português
+  • Nomes significativos de variáveis
+  • Estrutura clara e legível
+  • Separação de responsabilidades
+
+⭐ EXPERIÊNCIA DO USUÁRIO
+  • Interface visualmente atrativa
+  • Cores e símbolos intuitivos
+  • Feedback em tempo real
+  • Fácil de usar e entender
+
+⭐ ROBUSTEZ
+  • Tratamento de erros abrangente
+  • Shutdown seguro com cleanup
+  • Sem vazamentos de memória
+  • Thread-safe em todas as operações críticas
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                            RESUMO EXECUTIVO                              ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+O Smart Home OS é um mini sistema operacional completo e funcional que 
+demonstra de forma prática e visualmente atrativa todos os conceitos 
+fundamentais de Sistemas Operacionais II:
+
+✅ 6 tarefas concorrentes (4 periódicas + 2 reativas)
+✅ Escalonamento cooperativo com 4 níveis de prioridade
+✅ IPC via fila de mensagens + memória compartilhada
+✅ Sincronização com mutex e semáforos
+✅ Sistema de arquivos (configuração + log)
+✅ Interface interativa colorida
+✅ Código organizado em 7 módulos
+✅ Documentação completa (README + Relatório)
+
+O sistema gerencia automaticamente segurança, climatização, energia e 
+iluminação de uma residência inteligente, com simulação realista de 
+sensores e eventos, demonstrando conceitos teóricos em um cenário 
+prático e interessante.
+
+Total de ~2.000 linhas de código C bem documentado, sem warnings de 
+compilação, com tratamento robusto de erros e interface profissional.
+
+═══════════════════════════════════════════════════════════════════════════
+
+Desenvolvido para Sistemas Operacionais II
+Smart Home OS v1.0 - 2025

@@ -1,0 +1,4 @@
+*.o
+smarthome_os
+*Zone.Identifier
+*.tar.gz
